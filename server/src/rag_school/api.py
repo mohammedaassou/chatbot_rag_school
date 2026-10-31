@@ -6,6 +6,7 @@ from rag_school.config import TOP_K
 from rag_school.service.get_local_pdfs import getLocalPDFs
 from rag_school.service.ingest import ingest
 from rag_school.service.ask import ask
+from rag_school.service.upload_pdf import upload_pdf
 
 app = FastAPI(title="RAG School API", version="0.1.0", docs_url="/swagger")
 
@@ -49,6 +50,9 @@ async def get_documents():
         ],
         "names": [p.name for p in pdf_paths],
     }
+
+
+app.post("/upload")(upload_pdf)
 
 
 @app.post("/ingest")
