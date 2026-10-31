@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+server/chroma_db_huggingface/
+server/chroma_db/
+server/rag/vector_db/
+server/rag/chunks.json
+chat-front/node_modules/
+chat-front/.next/
+chat-front/out/
+chat-front/build/
+chat-front/tsconfig.tsbuildinfo
+.DS_Store
