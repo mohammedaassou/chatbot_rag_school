@@ -1,5 +1,6 @@
 import type { FormEvent, RefObject } from "react";
 import type { ChatMessage } from "../hooks/useChatMessages";
+import { MarkdownMessage } from "./MarkdownMessage";
 
 const SAMPLE_QUESTIONS = [
   "Quelles sont les conditions pour valider un semestre ?",
@@ -38,7 +39,9 @@ export function ChatPanel({ documentCount, messages, asking, question, error, me
         {messages.map((msg, index) => (
           <div key={`${index}-${msg.role}`} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
             {msg.role === "assistant" && <div className="w-7 h-7 rounded-md bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">M</div>}
-            <div className={`max-w-[85%] sm:max-w-[75%] rounded-lg px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${msg.role === "user" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-800 border border-slate-200"}`}>{msg.content}</div>
+            <div className={`min-w-0 max-w-[85%] sm:max-w-[75%] rounded-lg px-4 py-3 text-sm leading-relaxed ${msg.role === "user" ? "bg-slate-900 text-white whitespace-pre-line" : "bg-slate-100 text-slate-800 border border-slate-200"}`}>
+              {msg.role === "assistant" ? <MarkdownMessage content={msg.content} /> : msg.content}
+            </div>
             {msg.role === "user" && <div className="w-7 h-7 rounded-md bg-slate-200 text-slate-700 text-[11px] font-semibold flex items-center justify-center shrink-0">Vous</div>}
           </div>
         ))}
