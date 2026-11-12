@@ -24,18 +24,12 @@ export function useChatMessages() {
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-          const parsed: unknown = JSON.parse(stored);
-          if (
-            Array.isArray(parsed) &&
-            parsed.every(
-              (message) =>
-                message &&
-                (message.role === "user" || message.role === "assistant") &&
-                typeof message.content === "string",
-            )
-          ) {
+          const parsed = JSON.parse(stored);
+
+          if(parsed){
             setMessages(parsed as ChatMessage[]);
           }
+         
         }
       } catch {
         localStorage.removeItem(STORAGE_KEY);
