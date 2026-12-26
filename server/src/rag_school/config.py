@@ -20,7 +20,7 @@ CHUNK_SIZE = 1000
 
 CHUNK_OVERLAP = 150
 
-PERSIST_DIR = "chroma_db_huggingface"
+PERSIST_DIR = "chroma_db"
 
 TOP_K = 3
 
