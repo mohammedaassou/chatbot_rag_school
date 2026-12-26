@@ -4,6 +4,10 @@ A full-stack **Retrieval-Augmented Generation (RAG)** web application built to h
 
 Built with **Next.js 16**, **FastAPI**, **LangChain**, **ChromaDB**, **HuggingFace Sentence Transformers**, and **Groq**.
 
+![Mundiapolis RAG Assistant Demo](docs/demo.gif)
+
+> Full high-resolution recording: [`docs/demo.mov`](docs/demo.mov)
+
 ---
 
 ## Table of Contents
@@ -73,6 +77,8 @@ Built with **Next.js 16**, **FastAPI**, **LangChain**, **ChromaDB**, **HuggingFa
 ```text
 chatbot_asistante_school/
 ├── docs/
+│   ├── demo.gif                         # Auto-playing README preview
+│   ├── demo.mov                         # Full high-resolution demo recording
 │   ├── code-walkthrough.md
 │   └── diagrams/
 │       ├── architecture.drawio          # Draw.io source: system architecture
