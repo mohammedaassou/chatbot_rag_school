@@ -25,11 +25,11 @@ PERSIST_DIR = "chroma_db"
 TOP_K = 3
 
 
-embeddings = GoogleGenerativeAIEmbeddings(
-    model=EMBED_MODEL,
-    task_type="RETRIEVAL_DOCUMENT",
-    output_dimensionality=768,
-)
+#embeddings = GoogleGenerativeAIEmbeddings(
+ #   model=EMBED_MODEL,
+  #  task_type="RETRIEVAL_DOCUMENT",
+   # output_dimensionality=768,
+#)
 
 
 # llm = ChatGoogleGenerativeAI(model=GEN_MODEL, temperature=0)
@@ -38,9 +38,9 @@ embeddings = GoogleGenerativeAIEmbeddings(
 
 
 
-# embeddings = HuggingFaceEmbeddings(
-#     model_name="sentence-transformers/all-mpnet-base-v2"
-# )
+embeddings = HuggingFaceEmbeddings(
+     model_name="sentence-transformers/all-mpnet-base-v2"
+ )
 
 llm = ChatGroq(
     model=os.environ["GROQ_MODEL"],
