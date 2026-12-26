@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 
+export interface MessageSource {
+  file: string;
+  pages: number[];
+  excerpt?: string;
+}
+
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  sources?: MessageSource[];
 }
 
 const STORAGE_KEY = "mundiapolis-chat-messages";

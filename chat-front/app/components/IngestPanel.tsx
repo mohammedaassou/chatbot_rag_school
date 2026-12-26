@@ -1,3 +1,5 @@
+import { PdfIcon } from "./PdfIcon";
+
 export interface DocumentInfo {
   name: string;
   size_kb: number;
@@ -261,9 +263,7 @@ export function IngestPanel({
                       className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-[1fr_100px_100px] items-center gap-2 sm:gap-4 hover:bg-slate-50 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="shrink-0 text-[10px] font-bold font-mono px-2 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
-                          PDF
-                        </span>
+                        <PdfIcon className="h-5 w-5 shrink-0" />
                         <p className="text-sm font-medium text-slate-800 truncate" title={doc.name}>
                           {doc.name}
                         </p>

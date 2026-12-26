@@ -1,6 +1,7 @@
 import type { FormEvent, RefObject } from "react";
 import type { ChatMessage } from "../hooks/useChatMessages";
 import { MarkdownMessage } from "./MarkdownMessage";
+import { MessageSources } from "./MessageSources";
 
 const SAMPLE_QUESTIONS = [
   {
@@ -182,7 +183,12 @@ export function ChatPanel({
                     }`}
                   >
                     {msg.role === "assistant" ? (
-                      <MarkdownMessage content={msg.content} />
+                      <>
+                        <MarkdownMessage content={msg.content} />
+                        {msg.sources && msg.sources.length > 0 && (
+                          <MessageSources sources={msg.sources} />
+                        )}
+                      </>
                     ) : (
                       msg.content
                     )}

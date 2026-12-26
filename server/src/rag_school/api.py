@@ -69,7 +69,9 @@ async def ingest_documents():
 
 @app.post("/ask")
 async def ask_question(request: AskRequest):
-    history = [(message.role, message.content) for message in request.history]
-    history = history[:4]  # Limit history to the last 4 messages
-    answer = ask(request.question, TOP_K, history)
-    return {"answer": answer}
+    history = [(message.role, message.content) for message in request.history][-4:]
+    result = ask(request.question, TOP_K, history)
+    return {
+        "answer": result["answer"],
+        "sources": result["sources"],
+    }

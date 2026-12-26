@@ -137,7 +137,11 @@ export default function Home() {
       const data = await res.json();
       setMessages((previous) => [
         ...previous,
-        { role: "assistant", content: data.answer || "Aucune réponse formulée." },
+        {
+          role: "assistant",
+          content: data.answer || "Aucune réponse formulée.",
+          sources: Array.isArray(data.sources) ? data.sources : [],
+        },
       ]);
     } catch {
       setChatError("Une erreur est survenue lors de la communication avec le serveur.");

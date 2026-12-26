@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { DocumentInfo } from "./IngestPanel";
+import { PdfIcon } from "./PdfIcon";
 
 type Tab = "chat" | "ingest";
 
@@ -182,9 +183,7 @@ export function WorkspaceSidebar({
                 className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors flex items-center gap-2.5 group"
                 title={doc.name}
               >
-                <span className="shrink-0 font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
-                  PDF
-                </span>
+                <PdfIcon className="h-5 w-5 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-slate-700 group-hover:text-slate-900 truncate">
                     {formatDocumentName(doc.name)}
