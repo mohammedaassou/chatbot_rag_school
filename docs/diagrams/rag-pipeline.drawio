@@ -1,0 +1,101 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T15:05:00.000Z" agent="draw.io" version="24.7.17">
+  <diagram id="rag-pipeline" name="RAG Pipeline">
+    <mxGraphModel dx="1220" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="540" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="p_title" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;RAG Data Flow — Ingestion &amp;amp; Question-Answering Pipelines&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666666&quot; style=&quot;font-size: 12px;&quot;&gt;End-to-end document indexing and grounded answer generation&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="30" y="18" width="760" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- Lane 1: Ingestion -->
+        <mxCell id="lane_ingest" value="1. DOCUMENT INGESTION PIPELINE" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=4;startSize=32;fillColor=#F5F5F5;strokeColor=#999999;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#333333;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="30" y="84" width="1100" height="186" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i1" value="&lt;b&gt;1. PDF Documents&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size: 11px;&quot;&gt;University guides &amp;amp;&lt;br&gt;user-uploaded PDFs&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_ingest">
+          <mxGeometry x="24" y="60" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i2" value="&lt;b&gt;2. Text Extraction&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size: 11px;&quot;&gt;Reads page content&lt;br&gt;&amp;amp; source metadata&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_ingest">
+          <mxGeometry x="240" y="60" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i3" value="&lt;b&gt;3. Text Chunking&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size: 11px;&quot;&gt;Splits text into&lt;br&gt;overlapping passages&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_ingest">
+          <mxGeometry x="456" y="60" width="188" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i4" value="&lt;b&gt;4. Vector Embeddings&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#333333&quot; style=&quot;font-size: 11px;&quot;&gt;Local HuggingFace&lt;br&gt;semantic encoding&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_ingest">
+          <mxGeometry x="684" y="60" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i5" value="&lt;b&gt;5. Vector Database&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#333333&quot; style=&quot;font-size: 11px;&quot;&gt;Persisted batch index&lt;br&gt;in ChromaDB&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#222222;" vertex="1" parent="lane_ingest">
+          <mxGeometry x="900" y="56" width="176" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ie1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_ingest" source="i1" target="i2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_ingest" source="i2" target="i3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_ingest" source="i3" target="i4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_ingest" source="i4" target="i5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Lane 2: Query -->
+        <mxCell id="lane_query" value="2. QUESTION-ANSWERING PIPELINE" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=4;startSize=32;fillColor=#F5F5F5;strokeColor=#999999;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#333333;swimlaneFillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="30" y="314" width="1100" height="192" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q1" value="&lt;b&gt;1. User Question&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#333333&quot; style=&quot;font-size: 11px;&quot;&gt;Natural-language query&lt;br&gt;+ recent chat history&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_query">
+          <mxGeometry x="24" y="64" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q2" value="&lt;b&gt;2. Semantic Retrieval&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#333333&quot; style=&quot;font-size: 11px;&quot;&gt;Vector similarity search&lt;br&gt;for top matching passages&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeWidth=1.2;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_query">
+          <mxGeometry x="240" y="64" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q3" value="&lt;b&gt;3. Context Assembly&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size: 11px;&quot;&gt;Combines passages with&lt;br&gt;document &amp;amp; page labels&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_query">
+          <mxGeometry x="456" y="64" width="188" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q4" value="&lt;b&gt;4. LLM Generation&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#333333&quot; style=&quot;font-size: 11px;&quot;&gt;Strict context-only&lt;br&gt;inference via Groq&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFE6CC;strokeColor=#D79B00;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_query">
+          <mxGeometry x="684" y="64" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q5" value="&lt;b&gt;5. Cited Answer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size: 11px;&quot;&gt;Formatted response&lt;br&gt;with PDF source citations&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;fontColor=#222222;spacing=8;" vertex="1" parent="lane_query">
+          <mxGeometry x="900" y="64" width="176" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="qe1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_query" source="q1" target="q2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_query" source="q2" target="q3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_query" source="q3" target="q4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qe4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#444444;strokeWidth=1.4;endArrow=classic;endFill=1;" edge="1" parent="lane_query" source="q4" target="q5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-lane link: Vector Database -> Semantic Retrieval -->
+        <mxCell id="e_shared_index" value="Persisted Semantic Vector Index" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#666666;strokeWidth=1.4;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#333333;labelBackgroundColor=#FFFFFF;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="i5" target="q2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1018" y="292" />
+              <mxPoint x="358" y="292" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
